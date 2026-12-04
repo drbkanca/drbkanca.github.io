@@ -74,14 +74,16 @@ async function readImpactVisibility(){
   };
 }
 async function readAnnouncements(locale='en'){
-  const html=await get(`${BASE}/${locale}/pub/${JOURNAL}`);
+  const listingUrl=`${BASE}/${locale}/pub/${JOURNAL}/announcements`;
+  const html=await get(listingUrl);
   const $=cheerio.load(html);
   const byId=new Map();
   $('a[href]').each((_,el)=>{
     const href=$(el).attr('href');
     if(!href)return;
-    let resolved;try{resolved=new URL(href,BASE);}catch{return;}
-    const match=resolved.pathname.match(/\/(?:en|tr)\/journalata\/announcements\/(\d+)\/?$/);
+    let resolved;try{resolved=new URL(href,listingUrl);}catch{return;}
+    if(resolved.origin!==new URL(BASE).origin)return;
+    const match=resolved.pathname.match(/^\/(?:en|tr)\/(?:pub\/)?journalata\/announcements\/(\d+)\/?$/);
     if(!match||byId.has(match[1]))return;
     const title=$(el).text().replace(/\s+/g,' ').trim();
     if(!title||/^(read more|more|devamını oku)$/i.test(title))return;
@@ -92,8 +94,8 @@ async function readAnnouncements(locale='en'){
       card=parent;
     }
     const cardText=card.text().replace(/\s+/g,' ').trim();
-    const date=cardText.match(/\b\d{1,2}[./]\d{1,2}[./]\d{4}\b|\b\d{1,2}\s+[A-Z][a-z]+\s+\d{4}\b/)?.[0]||'';
-    byId.set(match[1],{id:match[1],title,url:resolved.href,date});
+    const date=cardText.match(/(?:Last Update Time|Son Güncelleme Zamanı):\s*(\d{1,2}\s+\p{L}+\s+\d{4}|\p{L}+\s+\d{1,2},\s*\d{4})\b/u)?.[1]||cardText.match(/\b\d{1,2}[./]\d{1,2}[./]\d{4}\b/)?.[0]||'';
+    byId.set(match[1],{id:match[1],title,url:`${listingUrl}/${match[1]}`,date});
   });
   return [...byId.values()].slice(0,10);
 }
