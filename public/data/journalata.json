@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T13:35:49.059Z",
+  "updatedAt": "2026-12-04T19:23:56.853Z",
   "articles": [
     {
       "title": "A Netnographic Analysis of YouTube Comments on Istanbul Street Food: The Case of Mark Wiens",
@@ -596,10 +596,10 @@
     {
       "id": "2772",
       "title": "Journal ATA 2027 Language Policy Update and Manuscript Submissions",
-      "url": "https://dergipark.org.tr/en/journalata/announcements/2772",
-      "date": "09.11.2026",
+      "url": "https://dergipark.org.tr/en/pub/journalata/announcements/2772",
+      "date": "November 9, 2026",
       "titleTr": "Journal ATA 2027 Yılı Yayın Dili Güncellemesi ve Makale Gönderimleri",
-      "dateTr": "09.11.2026"
+      "dateTr": "9 Kasım 2026"
     }
   ],
   "sourceStatus": {
@@ -607,7 +607,7 @@
     "impact": "error: Could not read DergiPark impact metric: Articles View Count",
     "oai": "ok:22",
     "rss": "ok:16",
-    "announcements": "no announcements found: previous data retained",
+    "announcements": "ok:1/1 (en/tr)",
     "pages": "ok:17/17 (en/tr)"
   },
   "latestRss": [
