@@ -13,6 +13,8 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.revision.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,6 +33,12 @@ jobs:
             git commit -m "Sync DergiPark content"
             git push
           fi
+      - name: Record synced commit
+        id: revision
+        run: |
+          sha=$(git rev-parse HEAD)
+          echo "Sync commit: $sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
   deploy:
     needs: sync
     runs-on: ubuntu-latest
@@ -39,6 +47,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.sync.outputs.sha }}
+      - name: Verify synced commit
+        env:
+          EXPECTED_SHA: ${{ needs.sync.outputs.sha }}
+        run: |
+          actual_sha=$(git rev-parse HEAD)
+          echo "Building synced commit: $actual_sha"
+          test "$actual_sha" = "$EXPECTED_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
